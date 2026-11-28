@@ -53,8 +53,10 @@ def open_camera():
 
 # รันด้วย: python -m app.camera
 if __name__ == "__main__":
+    
     from detector import PoseDetector
-
+    from fall_logic import middle_point, torso_angle, box_ratio, is_lying, check_fall
+    
     cap = open_camera()
     if cap is None:
         raise SystemExit(1)
@@ -68,6 +70,15 @@ if __name__ == "__main__":
             break
 
         people, annotated = detector.detect(frame)  # YOLO pose + tracking
+
+        for person in people:
+            shoulder = middle_point(person.keypoints[5], person.keypoints[6])
+            hip = middle_point(person.keypoints[11], person.keypoints[12])
+            angle = torso_angle(shoulder, hip)
+            ratio = box_ratio(person.box)
+            lying = is_lying(angle, ratio)
+            if check_fall(person.track_id, lying):
+                print(f"FALL! ID {person.track_id}")
 
         cv2.imshow("YOLO Pose", annotated)
 
