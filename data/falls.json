@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-11-28T22:29:40",
+    "track_id": 3,
+    "torso_angle": 78.5,
+    "box_ratio": 1.42,
+    "snapshot": null,
+    "status": "new"
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-11-28T22:29:40",
+    "track_id": 5,
+    "torso_angle": null,
+    "box_ratio": null,
+    "snapshot": null,
+    "status": "new"
+  }
+]
