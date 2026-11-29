@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>หน้าหลัก</h1>
+
+<h2>ภาพสด</h2>
+<img src="/video_feed" alt="ภาพจากกล้อง" width="480">
+
+<h2>ตัวเลข</h2>
+<div class="card">ล้มทั้งหมด: <b id="total">-</b></div>
+<div class="card">ใหม่: <b id="new">-</b></div>
+<div class="card">วันนี้: <b id="today">-</b></div>
+
+<h2>5 ครั้งล่าสุด</h2>
+<table>
+  <tr><th>เวลา</th><th>คน (track_id)</th><th>สถานะ</th><th></th></tr>
+  <tbody id="latest-rows"></tbody>
+</table>
+
+<script>
+  async function loadHome() {
+    const stats = await getJSON("/api/stats");
+    document.getElementById("total").textContent = stats.total;
+    document.getElementById("new").textContent = stats.new;
+    document.getElementById("today").textContent = stats.today;
+
+    const events = await getJSON("/api/events?limit=5");
+    const tbody = document.getElementById("latest-rows");
+
+    for (const event of events) {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${formatTime(event.timestamp)}</td>
+        <td>${event.track_id}</td>
+        <td><span class="badge ${event.status}">${statusText(event.status)}</span></td>
+        <td><a href="/events/${event.id}">ดู</a></td>`;
+      tbody.appendChild(row);
+    }
+  }
+
+  loadHome();
+</script>
+{% endblock %}

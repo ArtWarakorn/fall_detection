@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>สถิติ</h1>
+
+<div class="card">ล้มทั้งหมด: <b id="total">-</b></div>
+<div class="card">ใหม่ (ยังไม่ตรวจ): <b id="new">-</b></div>
+<div class="card">ล้มจริง: <b id="confirmed">-</b></div>
+<div class="card">แจ้งเตือนผิด: <b id="false_alarm">-</b></div>
+<div class="card">วันนี้: <b id="today">-</b></div>
+
+<script>
+  async function loadStats() {
+    const stats = await getJSON("/api/stats");
+
+    document.getElementById("total").textContent = stats.total;
+    document.getElementById("new").textContent = stats.new;
+    document.getElementById("confirmed").textContent = stats.confirmed;
+    document.getElementById("false_alarm").textContent = stats.false_alarm;
+    document.getElementById("today").textContent = stats.today;
+  }
+
+  loadStats();
+</script>
+{% endblock %}

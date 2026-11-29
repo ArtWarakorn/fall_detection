@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Fall Detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js"></script>
+</head>
+  <script src="/static/alerts.js"></script>
+<body>
+  <nav>
+    <a href="/">หน้าหลัก</a>
+    <a href="/events">ประวัติการล้ม</a>
+    <a href="/stats">สถิติ</a>
+  </nav>
+  <div id="alert-bar" class="alert-bar" hidden></div>
+
+  {% block content %}{% endblock %}
+</body>
+</html>
