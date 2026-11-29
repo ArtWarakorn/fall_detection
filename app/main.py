@@ -3,7 +3,7 @@ import time
 from flask import Flask, jsonify, request, send_from_directory, render_template, Response
 import threading
 from app import config, database, pipeline
-app = Flask(__name__)  # สร้างเว็บแอป 1 ตัว
+app = Flask(__name__, template_folder="../web/templates", static_folder="../web/static")  # สร้างเว็บแอป 1 ตัว
 
 
 @app.route("/api/health")
