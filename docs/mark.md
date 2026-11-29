@@ -2,7 +2,8 @@
 **ทำอะไร:** เป็นคนกลางระหว่างกล้องกับหน้าเว็บ รับข้อมูลการล้มจากกล้องมาบันทึกลงไฟล์ JSON แล้วเปิด API ให้หน้าเว็บมาดึงข้อมูลไปใช้
 **ใช้อะไร:** Python + Flask + ไฟล์ `data/falls.json` (ใช้ `json` ที่มากับ Python)
 **ส่ง:** วันจันทร์ 30 พ.ย. 2026
-**อัปเดต:** อา. 29 พ.ย. 2026 (ดูจากโค้ดบน `main` หลัง merge PR #3)
+**อัปเดต:** อา. 29 พ.ย. 2026 (ดูจากโค้ดบน `main` หลัง merge PR #5)
+**🔴 ทำก่อนอย่างอื่น:** เพิ่ม `from app import config, database` ใน `app/main.py` ตอนนี้ API ได้ error 500 ทุกเส้นทางยกเว้น `/api/health` เพราะ PR #5 ลบ import ออก (ลองเติมในตัวทดสอบแล้ว API ทำงานครบ)
 **วิธีทำ:** โค้ดแสดงในแชททีละส่วน เพื่อนพิมพ์ลงไฟล์เอง แล้วซ้อมตอบอาจารย์ทุกส่วน
 **ไฟล์ของเรา:** `app/config.py`, `app/schemas.py`, `app/database.py`, `app/main.py`
 
@@ -40,23 +41,23 @@
 - [x] 4a. ค้นหาข้อมูล — `get_event`, `list_events` ใน `database.py`
 - [x] 4b. แก้ข้อมูล — `update_status`, `get_stats` ใน `database.py`
 - [x] 5. API อ่านข้อมูล — `GET /api/events`, `/api/events/<id>` (ไม่เจอตอบ 404), `/api/stats`
-  หมายเหตุ: `?limit=abc` ตอนนี้ได้ error 500 ถ้าส่งตัวเลขใช้ได้ปกติ
+  หมายเหตุ: ข้อ 5 เคยใช้ได้หลัง PR #3 แต่พังอีกครั้งใน PR #5 จนกว่าจะแก้ import และ `?limit=abc` ได้ error 500 ถ้าส่งตัวเลขใช้ได้ปกติ
 
-**อา. 29 — ทำต่อ Camp รอใช้อยู่**
+**อา. 29 — โค้ดเขียนแล้ว (มาจาก branch `person3/api`) ติ๊กได้เมื่อแก้ import แล้วลองผ่าน**
 - [ ] 6. API แจ้งเตือน — `list_alerts`, `GET /api/alerts?after_id=`, `/dev/fake-fall` → เสร็จแล้วจะเห็น: เปิด fake-fall แล้ว `/api/alerts` มีรายการใหม่ (~1.5 ชม.)
 - [ ] 7. API เปลี่ยนสถานะ — `PATCH /api/events/<id>` รับ `{"status": "confirmed"}` → เสร็จแล้วจะเห็น: ยิงด้วย curl แล้วค่าในไฟล์ JSON เปลี่ยน (~1 ชม.)
 - [ ] 8. รูป + ทางเข้าหน้าเว็บ 4 หน้า — `/snapshots/<file>`, `/`, `/events`, `/events/<id>`, `/stats` ด้วย `render_template` → เสร็จแล้วจะเห็น: push ขึ้น GitHub แล้วบอก Camp ใน group (~1 ชม.)
-  หน้าเว็บอยู่ใน `web/` จึงต้องสร้างแอปเป็น `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")` ควรทำข้อนี้ก่อน 6, 7 เพราะ Camp ต้องใช้เพื่อดึงข้อมูลจริง
+  route ครบแล้ว เหลือ: หน้าเว็บอยู่ใน `web/` จึงต้องสร้างแอปเป็น `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")` และรอไฟล์ HTML ของ Camp
 
 **อา. 29 – จ. 30 — ต่อกับคนที่ 1**
 - [ ] 9. ต่อกับกล้อง — เปิด `pipeline.run` ใน thread, ใส่ `threading.Lock` กันไฟล์พังตอนกล้องกับเว็บเขียนพร้อมกัน, ทำ `/video_feed` ภาพสด → เสร็จแล้วจะเห็น: ล้มหน้ากล้องแล้วเว็บเด้ง (~3 ชม.)
-  `pipeline.run` มีแล้ว แต่ `get_latest_jpeg` และการเรียก `add_event` ยังไม่มี ถ้าคนที่ 1 ไม่เสร็จภายในคืนวันอาทิตย์ ให้ demo ด้วย `/dev/fake-fall` ไปก่อน
+  โค้ดครบแล้ว (thread, lock, `/video_feed`) และฝั่งคนที่ 1 พร้อมแล้ว เหลือลองกับกล้องจริง ถ้าไม่ทันให้ demo ด้วย `/dev/fake-fall` ไปก่อน
 
-- [ ] 10. เก็บงาน + ส่ง PR — แก้ `requirements.txt` (ยังเป็น FastAPI และยังไม่มี Flask), `.gitignore` (`falls.db` → `falls.json`), เอา `data/falls.json` ที่ติดอยู่ออกจาก git (`git rm --cached data/falls.json`), ลบ `from flask import Flask` บรรทัดซ้ำใน `main.py`, เช็ก `README.md` แล้วเปิด PR เข้า `main` (~1 ชม.)
+- [ ] 10. เก็บงาน + ส่ง PR — แก้ `requirements.txt` (มี Flask ซ้ำ 2 บรรทัด และยังมี `uvicorn`, `pydantic`, `httpx` ที่ไม่ได้ใช้), `.gitignore` (`falls.db` → `falls.json`), เอา `data/falls.json` ที่ติดอยู่ออกจาก git (`git rm --cached data/falls.json`), ล้างการล้มปลอมก่อน demo, เช็ก `README.md` แล้วเปิด PR เข้า `main` (~1 ชม.)
 
 **จ. 30 (ก่อนส่ง)** — รวมงานทั้งทีมบน `main` ลองรัน demo ตั้งแต่ต้นจนจบ + ซ้อมตอบอาจารย์
 
-งานที่เหลือประมาณ 7.5 ชม. ส่วน 6–8 ไม่ต้องรอใคร มีแค่ส่วน 9 ที่รอคนที่ 1
+งานที่เหลือประมาณ 2–3 ชม. คือแก้ import + template_folder, ลองข้อ 6–9 ให้ผ่าน แล้วทำข้อ 10
 
 ## ส่วนเสริม (ถ้ามีเวลา)
 - [ ] `DELETE /api/events/<id>` (ลบรูปไปด้วย)

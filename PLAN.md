@@ -2,11 +2,11 @@
 **ทำอะไร:** รับข้อมูลคนจาก `detector.py` ตัดสินว่าล้มไหม แล้วทำ loop หลักให้ Mark เอาไปต่อกับเว็บ
 **ใช้อะไร:** Python ธรรมดา + `math` + OpenCV
 **ส่ง:** วันจันทร์ 30 พ.ย. 2026
-**อัปเดต:** อา. 29 พ.ย. 2026
+**อัปเดต:** อา. 29 พ.ย. 2026 (หลัง merge PR #5)
 **แนวทาง (แผน A):** deep learning (YOLO11-pose) หาโครงกระดูก 17 จุด แล้วใช้กฎตัดสินว่าล้ม ไม่เทรนโมเดลเพิ่ม
 
 ## ภาพรวม
-`pipeline.run()` เปิดกล้อง → `detector.detect(frame)` ได้ `people` → `fall_logic` ตัดสินว่าล้ม → (ต่อไป) บันทึกให้ Mark + ส่งภาพล่าสุดให้หน้าเว็บ
+`pipeline.run()` เปิดกล้อง → `detector.detect(frame)` ได้ `people` → `fall_logic` ตัดสินว่าล้ม → เซฟรูป + `database.add_event` + เก็บภาพล่าสุดให้หน้าเว็บ
 
 ## ส่วนย่อย
 - [x] 1. หาจุดกลางไหล่ / สะโพก — เฉลี่ย keypoint ซ้าย-ขวา → ได้จุดเดียว
@@ -18,9 +18,11 @@
 - [x] 7a. `pipeline.run(stop_event)` — ย้าย loop มาไว้ใน `app/pipeline.py` สั่งหยุดได้ → รันกับกล้อง Mac แล้ว (29 พ.ย.) เปิดกล้องและสั่งหยุดได้ ซ้อมตอบอาจารย์ผ่านแล้ว
 - [x] 7a-แก้. ให้ `camera.py` รันได้บน Mac (กล้อง MacBook + แก้ import เป็น `from app.xxx`) อยู่บน `main` แล้ว
 - [ ] 7a-win. ลอง `python -m app.camera` บนเครื่อง Windows จริง (โค้ดอยู่บน `main` แล้ว ทดสอบแค่แบบจำลอง) ถ้าจะ demo บน Windows ต้องทำข้อนี้ก่อน
-- [x] 7b. `pipeline.get_latest_jpeg()` — เก็บภาพล่าสุดเป็น JPEG ให้หน้าเว็บ (~20 นาที)
-- [x] 8. ล้มแล้วเตือนครั้งเดียว + เซฟรูป + `database.add_event` (Mark ทำ `add_event` เสร็จแล้ว เริ่มได้เลย ตอนนี้ `check_fall` ตอบ True ซ้ำทุกเฟรม) (~40 นาที)
-- [x] 9. `pipeline.process_video(path)` — ใส่คลิปแล้วบอกว่าเจอล้มไหม ให้ Camp วัดผล (~40 นาที)
+- [x] 7b. `pipeline.get_latest_jpeg()` — เก็บภาพล่าสุดเป็น JPEG ให้หน้าเว็บ
+- [x] 8. ล้มแล้วเตือนครั้งเดียว + เซฟรูป + `database.add_event` — จำ ID ที่เตือนแล้วใน `fallen_ids`
+- [x] 9. `pipeline.process_video(path)` — ใส่คลิปแล้วบอกว่าเจอล้มไหม ให้ Camp วัดผล
+- [ ] 10. ลองทั้งระบบผ่าน `python -m app.main` — ล้มหน้ากล้องแล้วมีข้อมูลใน `falls.json` + รูป + ภาพสดที่ `/video_feed` (ต้องแก้ import ใน `main.py` ก่อน)
+- [ ] 11. ลบ loop ทดสอบท้าย `camera.py` (ซ้ำกับ `pipeline.py`) ถ้าไม่ต้องใช้หน้าต่างดูภาพแล้ว
 
 ## ส่วนเสริม (ถ้ามีเวลา)
 - [ ] `tests/test_fall_logic.py` เทสต์ function ใน fall_logic
