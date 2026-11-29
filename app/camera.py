@@ -1,8 +1,13 @@
 import json
+import os
 import subprocess
 import sys
+import time
 from types import SimpleNamespace
 from pathlib import Path
+
+# Windows: ต้องตั้งก่อน import cv2 ไม่งั้น Media Foundation เปิดกล้องช้ามากหรือค้าง
+os.environ["OPENCV_VIDEOIO_MSMF_ENABLE_HW_TRANSFORMS"] = "0"
 import cv2
 
 # OpenCV บางตัว (เช่น 4.11 บน Mac) ไม่มี cv2.utils.logging ทำให้บรรทัดถัดไปพัง จึงเติมให้
@@ -107,29 +112,37 @@ if sys.platform == "darwin":
         return None
 
 
-# ---- Windows: ใช้ DirectShow ถ้าไม่ได้ค่อยลอง Media Foundation ----
+# ---- Windows: ลอง DirectShow -> Media Foundation -> ให้ OpenCV เลือกเอง ----
 if sys.platform == "win32":
 
     def try_open_windows(index, backend):
-        """ลองเปิดกล้อง index ถ้าอ่านเฟรมได้คืน cap ไม่งั้นคืน None"""
+        """ลองเปิดกล้อง index ถ้าได้ภาพที่ไม่ดำสนิทคืน cap ไม่งั้นคืน None"""
         cap = cv2.VideoCapture(index, backend)
-        if cap.isOpened():
-            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
-            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
-            cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)  # ลดความหน่วง
-            for _ in range(5):  # กล้องอาจยังไม่พร้อมในเฟรมแรก
-                ret, _frame = cap.read()
-                if ret:
-                    return cap
+        if not cap.isOpened():
+            print("  cannot open")
+            return None
+
+        # ไม่ตั้งความละเอียดเอง เพราะกล้องบางตัวตั้งแล้วอ่านภาพไม่ได้
+        for _ in range(30):  # รอกล้องพร้อม ประมาณ 3 วินาที
+            ret, frame = cap.read()
+            if ret and frame.max() > 20:  # ภาพดำสนิท = ยังไม่พร้อม หรือโดนบล็อก
+                return cap
+            time.sleep(0.1)
+
+        print("  opened but no picture (black or empty frame)")
         cap.release()
         return None
 
     def open_camera():
-        """เปิดกล้องบน Windows: ลอง index 0-4 ตัวแรกที่อ่านเฟรมได้ -> Not found camera"""
-        # OpenCV บน Windows ไม่บอกชื่อกล้อง จึงเลือกตามลำดับ index (ปกติ 0 = กล้อง notebook)
-        backends = (("DirectShow", cv2.CAP_DSHOW), ("Media Foundation", cv2.CAP_MSMF))
+        """เปิดกล้องบน Windows: ลอง index 0-4 ตัวแรกที่ได้ภาพ -> Not found camera"""
+        backends = (
+            ("DirectShow", cv2.CAP_DSHOW),
+            ("Media Foundation", cv2.CAP_MSMF),
+            ("Auto", cv2.CAP_ANY),
+        )
         for backend_name, backend in backends:
             for index in range(5):
+                print(f"Try camera {index} ({backend_name})")
                 cap = try_open_windows(index, backend)
                 if cap is not None:
                     print(f"Using camera index {index} ({backend_name})")
@@ -137,7 +150,8 @@ if sys.platform == "win32":
 
         # ใช้ภาษาอังกฤษ เพราะ console บางเครื่องพิมพ์ไทยไม่ได้
         print("Not found camera")
-        print("Check Settings > Privacy & security > Camera, and close other apps using it")
+        print("1) Settings > Privacy & security > Camera: turn on 'Let desktop apps access your camera'")
+        print("2) Close Zoom / Teams / browser, and open the camera shutter")
         return None
 
 
