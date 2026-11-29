@@ -1,5 +1,13 @@
+import json
+import subprocess
+import sys
+from types import SimpleNamespace
 from pathlib import Path
 import cv2
+
+# OpenCV บางตัว (เช่น 4.11 บน Mac) ไม่มี cv2.utils.logging ทำให้บรรทัดถัดไปพัง จึงเติมให้
+if sys.platform == "darwin" and not hasattr(cv2.utils, "logging"):
+    cv2.utils.logging = SimpleNamespace(setLogLevel=cv2.setLogLevel, LOG_LEVEL_ERROR=2)
 
 cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)  # ปิด warning ตอนลองเปิดกล้อง
 
@@ -49,6 +57,54 @@ def open_camera():
     # 3) ไม่มีกล้องเลย
     print("Not found camera")
     return None
+
+
+# ---- macOS: ใช้ AVFoundation แทน V4L2 (Linux ยังใช้ open_camera ด้านบนเหมือนเดิม) ----
+if sys.platform == "darwin":
+
+    def list_cameras_mac():
+        """คืนค่า {index: ชื่อกล้อง} เรียงตาม unique id ให้ตรงกับลำดับ index ของ OpenCV"""
+        try:
+            out = subprocess.run(
+                ["system_profiler", "-json", "SPCameraDataType"],
+                capture_output=True, text=True, timeout=15, check=True,
+            ).stdout
+            cams = json.loads(out).get("SPCameraDataType", [])
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return {}
+        cams.sort(key=lambda c: c.get("spcamera_unique-id", ""))
+        return {i: c.get("_name", "") for i, c in enumerate(cams)}
+
+    def try_open_mac(index):
+        """ลองเปิดกล้อง index ถ้าอ่านเฟรมได้คืน cap ไม่งั้นคืน None"""
+        cap = cv2.VideoCapture(index, cv2.CAP_AVFOUNDATION)
+        if cap.isOpened():
+            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+            for _ in range(5):  # กล้อง Mac อาจยังไม่พร้อมในเฟรมแรก
+                ret, _frame = cap.read()
+                if ret:
+                    return cap
+        cap.release()
+        return None
+
+    def open_camera():
+        """เปิดกล้องบน macOS: กล้อง MacBook -> กล้องอื่น -> Not found camera"""
+        cams = list_cameras_mac() or {0: "Default camera"}
+
+        # กล้อง MacBook (รุ่นเก่าชื่อ FaceTime) มาก่อนกล้องอื่น
+        def is_builtin(name):
+            return "macbook" in name.lower() or "facetime" in name.lower()
+
+        for index, name in sorted(cams.items(), key=lambda c: not is_builtin(c[1])):
+            cap = try_open_mac(index)
+            if cap is not None:
+                print(f"Using {name} (index {index})")
+                return cap
+
+        print("Not found camera")
+        print("ถ้ามีกล้อง ให้อนุญาตที่ System Settings > Privacy & Security > Camera")
+        return None
 
 
 # รันด้วย: python -m app.camera
