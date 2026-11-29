@@ -18,14 +18,14 @@
 
 | ไฟล์ | ใคร | หน้าที่ | สถานะบน `main` |
 |---|---|---|---|
-| `app/camera.py` | คนที่ 1 | เปิดกล้อง | เขียนแล้ว ตอนนี้รองรับเฉพาะ Linux |
+| `app/camera.py` | คนที่ 1 | เปิดกล้อง | รองรับ Linux, Mac, Windows (Windows ยังไม่ได้ลองเครื่องจริง) |
 | `app/detector.py` | คนที่ 1 | YOLO pose + tracking | เขียนแล้ว |
 | `app/fall_logic.py` | คนที่ 1 | กฎตัดสินการล้ม | เขียนแล้ว |
-| `app/pipeline.py` | คนที่ 1 | ลูปหลัก | มี `run` แล้ว ยังไม่บันทึกการล้ม |
+| `app/pipeline.py` | คนที่ 1 | ลูปหลัก | `run` ลองกับกล้อง Mac แล้ว ยังไม่มี `get_latest_jpeg`, `process_video` และยังไม่บันทึกการล้ม |
 | `app/config.py` | คนที่ 2 (Mark) | ที่อยู่ไฟล์ | เขียนแล้ว |
 | `app/schemas.py` | คนที่ 2 (Mark) | รูปแบบข้อมูลการล้ม | เขียนแล้ว |
-| `app/database.py` | คนที่ 2 (Mark) | อ่าน/เขียน `data/falls.json` | ขาด `update_status`, `get_stats`, `list_alerts` |
-| `app/main.py` | คนที่ 2 (Mark) | Flask API | มีแค่ `/api/health` |
+| `app/database.py` | คนที่ 2 (Mark) | อ่าน/เขียน `data/falls.json` | มี `update_status`, `get_stats` แล้ว ขาด `list_alerts` |
+| `app/main.py` | คนที่ 2 (Mark) | Flask API | มี `/api/health`, `/api/events`, `/api/events/<id>`, `/api/stats` |
 | `web/` | คนที่ 3 (Camp) | หน้าเว็บ 4 หน้า + แจ้งเตือน | ยังไม่มี |
 | `docs/` | คนที่ 3 (Camp) | รายงาน สไลด์ | มีแค่แผนงาน |
 | `tests/` | ทุกคน | เทสต์และวัดผล | ยังว่าง |
@@ -47,17 +47,37 @@ pip install -r requirements.txt
 pip install flask                # ยังไม่อยู่ใน requirements.txt
 ```
 
+บน Mac / Linux ถ้าไม่มีคำสั่ง `python` ให้ใช้ `python3` ตอนสร้าง venv รันครั้งแรกต้องต่อเน็ต เพื่อโหลดโมเดล YOLO
+
+คำสั่งทั้งหมดต้องรันในโฟลเดอร์ `fall_detection` ตอนเปิด venv อยู่ และใช้ `-m` เสมอ (ถ้ารัน `python app/camera.py` จะขึ้น `No module named 'app'`)
+
 รันเซิร์ฟเวอร์:
 
 ```bash
 python -m app.main               # เปิด http://127.0.0.1:5000/api/health
 ```
 
-ลองกล้อง (Linux) กด Ctrl+C เพื่อหยุด:
+API ที่ใช้ได้ตอนนี้ (ยังไม่มีหน้า `/` เปิดแล้วจะได้ 404):
+
+| Path | ได้อะไร |
+|---|---|
+| `/api/health` | `{"ok": true}` |
+| `/api/events?status=new&limit=50` | รายการการล้ม ใหม่สุดก่อน (`limit` ต้องเป็นตัวเลข) |
+| `/api/events/<id>` | การล้มครั้งเดียว ไม่เจอได้ 404 |
+| `/api/stats` | `{"total", "new", "confirmed", "false_alarm", "today"}` |
+
+ลองกล้อง:
 
 ```bash
-python -m app.pipeline           # ล้มแล้วขึ้น FALL!
+python -m app.camera             # มีหน้าต่างภาพ กด q ที่หน้าต่างเพื่อปิด
+python -m app.pipeline           # ไม่มีหน้าต่าง ล้มแล้วขึ้น FALL! กด Ctrl+C เพื่อหยุด
 ```
+
+กล้องที่จะถูกเลือก:
+
+- Linux: Iriun Webcam ก่อน ถ้าไม่มีใช้กล้องอื่น
+- Mac: กล้องในตัวก่อน ถ้าไม่ได้ลองกล้องอื่น ครั้งแรกต้องอนุญาตที่ System Settings > Privacy & Security > Camera
+- Windows (ยังไม่ได้ลองเครื่องจริง): ลองกล้อง index 0-4 ถ้าไม่ได้ให้เปิด Settings > Privacy & security > Camera > Let desktop apps access your camera และปิดโปรแกรมอื่นที่ใช้กล้องอยู่
 
 ## การทำงานร่วมกัน
 
