@@ -2,6 +2,7 @@
 **ทำอะไร:** เป็นคนกลางระหว่างกล้องกับหน้าเว็บ รับข้อมูลการล้มจากกล้องมาบันทึกลงไฟล์ JSON แล้วเปิด API ให้หน้าเว็บมาดึงข้อมูลไปใช้
 **ใช้อะไร:** Python + Flask + ไฟล์ `data/falls.json` (ใช้ `json` ที่มากับ Python)
 **ส่ง:** วันจันทร์ 30 พ.ย. 2026
+**อัปเดต:** อา. 29 พ.ย. 2026 (ดูจากโค้ดบน `main`)
 **วิธีทำ:** โค้ดแสดงในแชททีละส่วน เพื่อนพิมพ์ลงไฟล์เอง แล้วซ้อมตอบอาจารย์ทุกส่วน
 **ไฟล์ของเรา:** `app/config.py`, `app/schemas.py`, `app/database.py`, `app/main.py`
 
@@ -32,30 +33,28 @@
 
 ## ส่วนย่อย
 
-**จ. 23 — ไม่ต้องรอใคร**
-- [ ] 1. Setup + Flask ตัวแรก — branch `person2/backend`, venv, `pip install flask`, `app/main.py` มี `/api/health` → เสร็จแล้วจะเห็น: เปิด `http://127.0.0.1:5000/api/health` ได้ `{"ok": true}` (~1 ชม.)
-- [ ] 2. ค่าตั้งต้น + รูปแบบข้อมูล — `config.py` เก็บที่อยู่ไฟล์, `schemas.py` มี list สถานะ 3 แบบ + function สร้าง dict การล้ม 1 ครั้ง → เสร็จแล้วจะเห็น: print ออกมาเป็น dict 1 ก้อน (~1 ชม.)
-- [ ] 3. อ่าน/เขียนไฟล์ JSON — `load_events`, `save_events`, `add_event` ใน `database.py` → เสร็จแล้วจะเห็น: เรียก `add_event` แล้วเปิด `data/falls.json` มีข้อมูล (~2 ชม.)
+**เสร็จแล้ว**
+- [x] 1. Setup + Flask ตัวแรก — branch `person2/backend`, venv, `pip install flask`, `app/main.py` มี `/api/health` → เสร็จแล้วจะเห็น: เปิด `http://127.0.0.1:5000/api/health` ได้ `{"ok": true}` (~1 ชม.)
+- [x] 2. ค่าตั้งต้น + รูปแบบข้อมูล — `config.py` เก็บที่อยู่ไฟล์, `schemas.py` มี list สถานะ 3 แบบ + function สร้าง dict การล้ม 1 ครั้ง → เสร็จแล้วจะเห็น: print ออกมาเป็น dict 1 ก้อน (~1 ชม.)
+- [x] 3. อ่าน/เขียนไฟล์ JSON — `load_events`, `save_events`, `add_event` ใน `database.py` → เสร็จแล้วจะเห็น: เรียก `add_event` แล้วเปิด `data/falls.json` มีข้อมูล (~2 ชม.)
+- [x] 4a. ค้นหาข้อมูล — `get_event`, `list_events` ใน `database.py`
 
-**อ. 24**
-- [ ] 4. ค้นหา/แก้ข้อมูล — `get_event`, `list_events`, `update_status`, `get_stats` ใน `database.py` → เสร็จแล้วจะเห็น: ลองเรียกใน python แล้วได้ผลถูก (~2 ชม.)
+**อา. 29 — ต้อง push วันนี้ Camp รอใช้อยู่**
+- [ ] 4b. แก้ข้อมูล — `update_status`, `get_stats` ใน `database.py` → เสร็จแล้วจะเห็น: ลองเรียกใน python แล้วได้ผลถูก (~1 ชม.)
 - [ ] 5. API อ่านข้อมูล — `GET /api/events`, `/api/events/<id>` (ไม่เจอตอบ 404), `/api/stats` → เสร็จแล้วจะเห็น: เปิดในเบราว์เซอร์แล้วเห็น JSON (~2 ชม.)
-
-**พ. 25 — ต้อง push วันนี้ Camp รอใช้อยู่**
 - [ ] 6. API แจ้งเตือน — `list_alerts`, `GET /api/alerts?after_id=`, `/dev/fake-fall` → เสร็จแล้วจะเห็น: เปิด fake-fall แล้ว `/api/alerts` มีรายการใหม่ (~1.5 ชม.)
 - [ ] 7. API เปลี่ยนสถานะ — `PATCH /api/events/<id>` รับ `{"status": "confirmed"}` → เสร็จแล้วจะเห็น: ยิงด้วย curl แล้วค่าในไฟล์ JSON เปลี่ยน (~1 ชม.)
 - [ ] 8. รูป + ทางเข้าหน้าเว็บ 4 หน้า — `/snapshots/<file>`, `/`, `/events`, `/events/<id>`, `/stats` ด้วย `render_template` → เสร็จแล้วจะเห็น: push ขึ้น GitHub แล้วบอก Camp ใน group (~1 ชม.)
 
-**พฤ. 26 – ศ. 27 — รอคนที่ 1**
+**อา. 29 – จ. 30 — ต่อกับคนที่ 1**
 - [ ] 9. ต่อกับกล้อง — เปิด `pipeline.run` ใน thread, ใส่ `threading.Lock` กันไฟล์พังตอนกล้องกับเว็บเขียนพร้อมกัน, ทำ `/video_feed` ภาพสด → เสร็จแล้วจะเห็น: ล้มหน้ากล้องแล้วเว็บเด้ง (~3 ชม.)
-  ถ้าคนที่ 1 ยังไม่เสร็จภายในศุกร์ ให้ demo ด้วย `/dev/fake-fall` ไปก่อน
+  `pipeline.run` มีแล้ว แต่ `get_latest_jpeg` และการเรียก `add_event` ยังไม่มี ถ้าคนที่ 1 ไม่เสร็จภายในคืนวันอาทิตย์ ให้ demo ด้วย `/dev/fake-fall` ไปก่อน
 
-**ส. 28**
-- [ ] 10. เก็บงาน + ส่ง PR — แก้ `requirements.txt` (FastAPI → Flask), `README.md`, `.gitignore` (`falls.db` → `falls.json`) แล้วเปิด PR เข้า `main` (~1 ชม.)
+- [ ] 10. เก็บงาน + ส่ง PR — แก้ `requirements.txt` (FastAPI → Flask), `README.md`, `.gitignore` (`falls.db` → `falls.json`), เอา `data/falls.json` ที่ติดอยู่ออกจาก git (`git rm --cached data/falls.json`) แล้วเปิด PR เข้า `main` (~1 ชม.)
 
-**อา. 29** — รวมงานทั้งทีมบน `main` ลองรัน demo ตั้งแต่ต้นจนจบ + ซ้อมตอบอาจารย์
+**จ. 30 (ก่อนส่ง)** — รวมงานทั้งทีมบน `main` ลองรัน demo ตั้งแต่ต้นจนจบ + ซ้อมตอบอาจารย์
 
-งานจริงรวมประมาณ 15 ชม. ใน 6 วัน ส่วน 1–8 ไม่ต้องรอใคร มีแค่ส่วน 9 ที่รอคนที่ 1
+งานที่เหลือประมาณ 10.5 ชม. ส่วน 4b–8 ไม่ต้องรอใคร มีแค่ส่วน 9 ที่รอคนที่ 1
 
 ## ส่วนเสริม (ถ้ามีเวลา)
 - [ ] `DELETE /api/events/<id>` (ลบรูปไปด้วย)
