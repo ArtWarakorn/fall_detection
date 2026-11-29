@@ -6,7 +6,7 @@ from pathlib import Path
 import cv2
 
 # OpenCV บางตัว (เช่น 4.11 บน Mac) ไม่มี cv2.utils.logging ทำให้บรรทัดถัดไปพัง จึงเติมให้
-if sys.platform == "darwin" and not hasattr(cv2.utils, "logging"):
+if sys.platform in ("darwin", "win32") and not hasattr(cv2.utils, "logging"):
     cv2.utils.logging = SimpleNamespace(setLogLevel=cv2.setLogLevel, LOG_LEVEL_ERROR=2)
 
 cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)  # ปิด warning ตอนลองเปิดกล้อง
@@ -107,11 +107,45 @@ if sys.platform == "darwin":
         return None
 
 
+# ---- Windows: ใช้ DirectShow ถ้าไม่ได้ค่อยลอง Media Foundation ----
+if sys.platform == "win32":
+
+    def try_open_windows(index, backend):
+        """ลองเปิดกล้อง index ถ้าอ่านเฟรมได้คืน cap ไม่งั้นคืน None"""
+        cap = cv2.VideoCapture(index, backend)
+        if cap.isOpened():
+            cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+            cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+            cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)  # ลดความหน่วง
+            for _ in range(5):  # กล้องอาจยังไม่พร้อมในเฟรมแรก
+                ret, _frame = cap.read()
+                if ret:
+                    return cap
+        cap.release()
+        return None
+
+    def open_camera():
+        """เปิดกล้องบน Windows: ลอง index 0-4 ตัวแรกที่อ่านเฟรมได้ -> Not found camera"""
+        # OpenCV บน Windows ไม่บอกชื่อกล้อง จึงเลือกตามลำดับ index (ปกติ 0 = กล้อง notebook)
+        backends = (("DirectShow", cv2.CAP_DSHOW), ("Media Foundation", cv2.CAP_MSMF))
+        for backend_name, backend in backends:
+            for index in range(5):
+                cap = try_open_windows(index, backend)
+                if cap is not None:
+                    print(f"Using camera index {index} ({backend_name})")
+                    return cap
+
+        # ใช้ภาษาอังกฤษ เพราะ console บางเครื่องพิมพ์ไทยไม่ได้
+        print("Not found camera")
+        print("Check Settings > Privacy & security > Camera, and close other apps using it")
+        return None
+
+
 # รันด้วย: python -m app.camera
 if __name__ == "__main__":
     
-    from detector import PoseDetector
-    from fall_logic import middle_point, torso_angle, box_ratio, is_lying, check_fall
+    from app.detector import PoseDetector
+    from app.fall_logic import middle_point, torso_angle, box_ratio, is_lying, check_fall
     
     cap = open_camera()
     if cap is None:

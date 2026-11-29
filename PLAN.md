@@ -15,10 +15,8 @@
 - [x] 4. กฎ "ท่านอน" — เอาข้อ 2 + 3 มาตัดสินว่านอนอยู่ไหม
 - [x] 5. จำแต่ละคน + จับเวลา — นอนค้างเกิน 2 วินาที = ล้ม
 - [x] 6. ลองกับกล้องจริง — เรียกใน `camera.py` ล้มแล้ว print `FALL!`
-- [ ] 7a. `pipeline.run(stop_event)` — ย้าย loop มาไว้ใน `app/pipeline.py` สั่งหยุดได้ → เขียนโค้ดแล้ว เหลือลองรันกับกล้อง + ซ้อมตอบอาจารย์
-- [ ] 7a-แก้. ให้ `camera.py` รันได้บนเครื่องที่จะ demo (~20 นาที)
-  - บน Mac: `import app.pipeline` พังที่ `cv2.utils.logging` และเปิดกล้องไม่ได้เพราะใช้ของ Linux (`/sys/class/video4linux`, `CAP_V4L2`)
-  - `python -m app.camera` ใช้ไม่ได้ เพราะเขียน `from detector import ...` ต้องเป็น `from app.detector import ...` (`fall_logic` ก็เหมือนกัน)
+- [ ] 7a. `pipeline.run(stop_event)` — ย้าย loop มาไว้ใน `app/pipeline.py` สั่งหยุดได้ → ลองกับกล้อง Mac แล้ว (29 พ.ย.) สั่งหยุดได้จริง เหลือซ้อมตอบอาจารย์
+- [x] 7a-แก้. ให้ `camera.py` รันได้บน Mac (กล้อง MacBook + แก้ import เป็น `from app.xxx`)
 - [ ] 7b. `pipeline.get_latest_jpeg()` — เก็บภาพล่าสุดเป็น JPEG ให้หน้าเว็บ (~20 นาที)
 - [ ] 8. ล้มแล้วเตือนครั้งเดียว + เซฟรูป + `database.add_event` (Mark ทำ `add_event` เสร็จแล้ว เริ่มได้เลย ตอนนี้ `check_fall` ตอบ True ซ้ำทุกเฟรม) (~40 นาที)
 - [ ] 9. `pipeline.process_video(path)` — ใส่คลิปแล้วบอกว่าเจอล้มไหม ให้ Camp วัดผล (~40 นาที)
