@@ -29,16 +29,19 @@ def is_lying(angle, ratio):
         return True
     return False
 
-def check_fall(track_id, lying):
+def check_fall(track_id, lying, now=None):
+    if now is None:  # ไม่ได้ส่งเวลามา = ใช้เวลาจริง (กล้องสด)
+        now = t.time()
+
     if not lying:
         if track_id in lying_start_time:
             del lying_start_time[track_id]
         return False
 
     if track_id not in lying_start_time:
-        lying_start_time[track_id] = t.time()
+        lying_start_time[track_id] = now
 
-    lying_time = t.time() - lying_start_time[track_id]
+    lying_time = now - lying_start_time[track_id]
     if lying_time >= LYING_SECONDS:
         return True
 
