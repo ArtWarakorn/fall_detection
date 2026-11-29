@@ -15,7 +15,7 @@ lap>=0.5.12                 # ใช้โดย tracker ของ ultralytics
 #          (main.py, schemas.py, database.py, notifier.py, config.py)
 #          * SQLite ใช้ sqlite3 ที่มากับ Python ไม่ต้องติดตั้งเพิ่ม
 # ---------------------------------------------------------------
-fastapi>=0.115.0            # เว็บ API
+Flask>=2.3.0            # เว็บ API
 uvicorn[standard]>=0.30.0   # รันเซิร์ฟเวอร์: uvicorn app.main:app --reload
 pydantic>=2.7.0             # schemas (รูปแบบ JSON)
 pydantic-settings>=2.3.0    # อ่านค่าจาก .env.local ใน config.py
@@ -23,6 +23,11 @@ python-dotenv>=1.0.1        # โหลดไฟล์ .env
 httpx>=0.27.0               # ส่งข้อความ/รูปไป Telegram Bot API (และใช้กับ TestClient)
 python-multipart>=0.0.9     # รับ form / อัปโหลดไฟล์ผ่าน API
 
+# ---------------------------------------------------------------
+# คนที่ 2  API + เก็บข้อมูล
+#          (main.py, schemas.py, database.py, config.py)
+# ---------------------------------------------------------------
+flask>=3.0.0
 # ---------------------------------------------------------------
 # คนที่ 3  หน้าเว็บ + รายงาน
 #          (web/, docs/)
