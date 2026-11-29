@@ -15,6 +15,69 @@
     "torso_angle": null,
     "box_ratio": null,
     "snapshot": null,
+    "status": "confirmed"
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-11-29T11:40:24",
+    "track_id": 99,
+    "torso_angle": 80.0,
+    "box_ratio": 1.5,
+    "snapshot": null,
+    "status": "new"
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-11-29T12:25:27",
+    "track_id": 1,
+    "torso_angle": 90.0,
+    "box_ratio": 1.44,
+    "snapshot": "fall_20261129_122527_id1.jpg",
+    "status": "new"
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-11-29T12:25:35",
+    "track_id": 1,
+    "torso_angle": 90.0,
+    "box_ratio": 1.45,
+    "snapshot": "fall_20261129_122535_id1.jpg",
+    "status": "new"
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-11-29T12:25:41",
+    "track_id": 1,
+    "torso_angle": 73.2,
+    "box_ratio": 1.47,
+    "snapshot": "fall_20261129_122540_id1.jpg",
+    "status": "new"
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-11-29T12:26:44",
+    "track_id": 3,
+    "torso_angle": 84.3,
+    "box_ratio": 1.23,
+    "snapshot": "fall_20261129_122644_id3.jpg",
+    "status": "new"
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-11-29T12:32:46",
+    "track_id": 1,
+    "torso_angle": 89.0,
+    "box_ratio": 1.94,
+    "snapshot": "fall_20261129_123246_id1.jpg",
+    "status": "new"
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-11-29T12:32:56",
+    "track_id": 1,
+    "torso_angle": 88.8,
+    "box_ratio": 1.86,
+    "snapshot": "fall_20261129_123256_id1.jpg",
     "status": "new"
   }
 ]
