@@ -1,3 +1,4 @@
+from datetime import date
 import json
 import os
 
@@ -54,7 +55,29 @@ def list_events(status=None, limit=50):
     return result
 
 
+def update_status(event_id, new_status):
+    if new_status not in schemas.STATUSES:
+        return None  # สถานะไม่ใช่ 3 แบบที่ตกลงกัน
+    events = load_events()
+    for event in events:
+        if event["id"] == event_id:
+            event["status"] = new_status
+            save_events(events)
+            return event
+    return None
+
+
+def get_stats():
+    events = load_events()
+    today = date.today().isoformat()  # เช่น "2026-11-29"
+    stats = {"total": len(events), "new": 0, "confirmed": 0, "false_alarm": 0, "today": 0}
+    for event in events:
+        stats[event["status"]] += 1
+        if event["timestamp"].startswith(today):
+            stats["today"] += 1
+    return stats
+
+
 if __name__ == "__main__":
-    print(get_event(1))
-    print(get_event(999))
-    print(list_events(limit=2))
+    print(update_status(1, "confirmed"))
+    print(get_stats())
