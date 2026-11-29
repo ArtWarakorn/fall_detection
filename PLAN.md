@@ -21,7 +21,7 @@
 - [x] 7b. `pipeline.get_latest_jpeg()` — เก็บภาพล่าสุดเป็น JPEG ให้หน้าเว็บ
 - [x] 8. ล้มแล้วเตือนครั้งเดียว + เซฟรูป + `database.add_event` — จำ ID ที่เตือนแล้วใน `fallen_ids`
 - [x] 9. `pipeline.process_video(path)` — ใส่คลิปแล้วบอกว่าเจอล้มไหม ให้ Camp วัดผล
-- [ ] 10. ลองทั้งระบบผ่าน `python -m app.main` — ล้มหน้ากล้องแล้วมีข้อมูลใน `falls.json` + รูป + ภาพสดที่ `/video_feed` (ต้องแก้ import ใน `main.py` ก่อน)
+- [ ] 10. ลองทั้งระบบผ่าน `python -m app.main` — ล้มหน้ากล้องแล้วมีข้อมูลใน `falls.json` + รูป + ภาพสดที่ `/video_feed`
 - [ ] 11. ลบ loop ทดสอบท้าย `camera.py` (ซ้ำกับ `pipeline.py`) ถ้าไม่ต้องใช้หน้าต่างดูภาพแล้ว
 
 ## ส่วนเสริม (ถ้ามีเวลา)

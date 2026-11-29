@@ -25,14 +25,13 @@
 | `app/config.py` | คนที่ 2 (Mark) | ที่อยู่ไฟล์ | เขียนแล้ว |
 | `app/schemas.py` | คนที่ 2 (Mark) | รูปแบบข้อมูลการล้ม | เขียนแล้ว |
 | `app/database.py` | คนที่ 2 (Mark) | อ่าน/เขียน `data/falls.json` | ครบตามแผน มี lock กันเขียนพร้อมกัน |
-| `app/main.py` | คนที่ 2 (Mark) | Flask API | เขียน route ครบแล้ว แต่ใช้ไม่ได้เพราะขาด import (ดูด้านล่าง) |
+| `app/main.py` | คนที่ 2 (Mark) | Flask API | API ใช้ได้แล้ว ส่วนหน้าเว็บยังไม่ได้ (ดูด้านล่าง) |
 | `web/` | คนที่ 3 (Camp) | หน้าเว็บ 4 หน้า + แจ้งเตือน | ยังไม่มี |
 | `docs/` | คนที่ 3 (Camp) | รายงาน สไลด์ | มีแค่แผนงาน |
 | `tests/` | ทุกคน | เทสต์และวัดผล | ยังว่าง |
 
 **ต้องแก้ก่อน demo:**
-1. `/api/...` และ `/dev/fake-fall` ได้ error 500 ทุกเส้นทาง ยกเว้น `/api/health` → เพิ่ม `from app import config, database` ใน `app/main.py`
-2. หน้าเว็บ 4 หน้าได้ error 500 เพราะยังไม่มีไฟล์ใน `web/templates/` และต้องสร้างแอปเป็น `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")`
+- หน้าเว็บ 4 หน้าได้ error 500 เพราะยังไม่มีไฟล์ใน `web/templates/` และต้องสร้างแอปเป็น `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")`
 
 `app/notifier.py` (Telegram) ไม่ใช้แล้ว เปลี่ยนเป็นแจ้งเตือนบนหน้าเว็บ
 
@@ -60,7 +59,7 @@ pip install -r requirements.txt
 python -m app.main               # เปิดกล้อง + เว็บ http://127.0.0.1:5000/api/health
 ```
 
-API (นอกจาก `/api/health` ต้องแก้ import ก่อนถึงจะใช้ได้):
+API:
 
 | Path | ได้อะไร |
 |---|---|

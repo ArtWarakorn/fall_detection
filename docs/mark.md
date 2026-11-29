@@ -3,7 +3,7 @@
 **ใช้อะไร:** Python + Flask + ไฟล์ `data/falls.json` (ใช้ `json` ที่มากับ Python)
 **ส่ง:** วันจันทร์ 30 พ.ย. 2026
 **อัปเดต:** อา. 29 พ.ย. 2026 (ดูจากโค้ดบน `main` หลัง merge PR #5)
-**🔴 ทำก่อนอย่างอื่น:** เพิ่ม `from app import config, database` ใน `app/main.py` ตอนนี้ API ได้ error 500 ทุกเส้นทางยกเว้น `/api/health` เพราะ PR #5 ลบ import ออก (ลองเติมในตัวทดสอบแล้ว API ทำงานครบ)
+**แก้แล้ว:** import ที่หายไปใน `app/main.py` (จาก PR #5) API ทดสอบผ่านแล้ว ยกเว้น `/video_feed` ที่ยังไม่ได้ลอง
 **วิธีทำ:** โค้ดแสดงในแชททีละส่วน เพื่อนพิมพ์ลงไฟล์เอง แล้วซ้อมตอบอาจารย์ทุกส่วน
 **ไฟล์ของเรา:** `app/config.py`, `app/schemas.py`, `app/database.py`, `app/main.py`
 
@@ -41,11 +41,11 @@
 - [x] 4a. ค้นหาข้อมูล — `get_event`, `list_events` ใน `database.py`
 - [x] 4b. แก้ข้อมูล — `update_status`, `get_stats` ใน `database.py`
 - [x] 5. API อ่านข้อมูล — `GET /api/events`, `/api/events/<id>` (ไม่เจอตอบ 404), `/api/stats`
-  หมายเหตุ: ข้อ 5 เคยใช้ได้หลัง PR #3 แต่พังอีกครั้งใน PR #5 จนกว่าจะแก้ import และ `?limit=abc` ได้ error 500 ถ้าส่งตัวเลขใช้ได้ปกติ
+  หมายเหตุ: `?limit=abc` ได้ error 500 ถ้าส่งตัวเลขใช้ได้ปกติ
 
-**อา. 29 — โค้ดเขียนแล้ว (มาจาก branch `person3/api`) ติ๊กได้เมื่อแก้ import แล้วลองผ่าน**
-- [ ] 6. API แจ้งเตือน — `list_alerts`, `GET /api/alerts?after_id=`, `/dev/fake-fall` → เสร็จแล้วจะเห็น: เปิด fake-fall แล้ว `/api/alerts` มีรายการใหม่ (~1.5 ชม.)
-- [ ] 7. API เปลี่ยนสถานะ — `PATCH /api/events/<id>` รับ `{"status": "confirmed"}` → เสร็จแล้วจะเห็น: ยิงด้วย curl แล้วค่าในไฟล์ JSON เปลี่ยน (~1 ชม.)
+**อา. 29 — โค้ดเขียนแล้ว (มาจาก branch `person3/api`) API ทดสอบผ่านแล้ว**
+- [x] 6. API แจ้งเตือน — `list_alerts`, `GET /api/alerts?after_id=`, `/dev/fake-fall` → เสร็จแล้วจะเห็น: เปิด fake-fall แล้ว `/api/alerts` มีรายการใหม่ (~1.5 ชม.)
+- [x] 7. API เปลี่ยนสถานะ — `PATCH /api/events/<id>` รับ `{"status": "confirmed"}` → เสร็จแล้วจะเห็น: ยิงด้วย curl แล้วค่าในไฟล์ JSON เปลี่ยน (~1 ชม.)
 - [ ] 8. รูป + ทางเข้าหน้าเว็บ 4 หน้า — `/snapshots/<file>`, `/`, `/events`, `/events/<id>`, `/stats` ด้วย `render_template` → เสร็จแล้วจะเห็น: push ขึ้น GitHub แล้วบอก Camp ใน group (~1 ชม.)
   route ครบแล้ว เหลือ: หน้าเว็บอยู่ใน `web/` จึงต้องสร้างแอปเป็น `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")` และรอไฟล์ HTML ของ Camp
 
@@ -57,7 +57,7 @@
 
 **จ. 30 (ก่อนส่ง)** — รวมงานทั้งทีมบน `main` ลองรัน demo ตั้งแต่ต้นจนจบ + ซ้อมตอบอาจารย์
 
-งานที่เหลือประมาณ 2–3 ชม. คือแก้ import + template_folder, ลองข้อ 6–9 ให้ผ่าน แล้วทำข้อ 10
+งานที่เหลือประมาณ 2–3 ชม. คือตั้ง template_folder (ข้อ 8), ลองข้อ 9 กับกล้องจริง แล้วทำข้อ 10
 
 ## ส่วนเสริม (ถ้ามีเวลา)
 - [ ] `DELETE /api/events/<id>` (ลบรูปไปด้วย)

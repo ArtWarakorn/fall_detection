@@ -2,7 +2,7 @@ import os
 import time
 from flask import Flask, jsonify, request, send_from_directory, render_template, Response
 import threading
-from app import pipeline
+from app import config, database, pipeline
 app = Flask(__name__)  # สร้างเว็บแอป 1 ตัว
 
 

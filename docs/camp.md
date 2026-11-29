@@ -3,8 +3,8 @@
 **ใช้อะไร:** HTML + CSS + JavaScript ธรรมดา และ template ของ Flask (Jinja2 มากับ Flask อยู่แล้ว)
 **ส่ง:** วันจันทร์ 30 พ.ย. 2026
 **อัปเดต:** อา. 29 พ.ย. 2026 (หลัง merge PR #5) มี branch `person3/api` ที่ช่วยเขียน API แล้ว แต่ `web/` บน `main` ยังว่าง ถ้าทำหน้าเว็บไว้ในเครื่องให้ติ๊กและ push ด้วย
-**🔴 API ใช้ไม่ได้ชั่วคราว:** ทุกเส้นทางยกเว้น `/api/health` ได้ error 500 เพราะ PR #5 ลบ import ออก → เพิ่ม `from app import config, database` ใน `app/main.py`
-**หลังแก้แล้ว:** API ครบทุกตัว ส่วนหน้าเว็บ 4 หน้าต้องมีไฟล์ใน `web/templates/` และ Mark ต้องตั้ง `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")`
+**ใช้ได้แล้วบน `main`:** API ทุกตัว (`/video_feed` ยังไม่ได้ลองกับกล้อง)
+**ยังเหลือ:** หน้าเว็บ 4 หน้าต้องมีไฟล์ใน `web/templates/` และ Mark ต้องตั้ง `Flask(__name__, template_folder="../web/templates", static_folder="../web/static")`
 **วิธีทำ:** โค้ดแสดงในแชททีละส่วน เพื่อนพิมพ์ลงไฟล์เอง แล้วซ้อมตอบอาจารย์ทุกส่วน
 **ไฟล์ของเรา:** ทุกอย่างใน `web/`, `data/clips/labels.csv`, `docs/report.md`, สไลด์
 
@@ -48,7 +48,7 @@ CSS / JS / เสียง อยู่ใน `web/static/` เรียกผ�
 - [ ] 3. หน้าตา 4 หน้า (ใส่ข้อมูลปลอมตรง ๆ ใน HTML ไปก่อน) — `index.html`, `events.html`, `event_detail.html`, `stats.html` + `style.css` (ป้ายสีตามสถานะ, ตาราง, การ์ด) → เสร็จแล้วจะเห็น: กดเมนูแล้วเห็นครบ 4 หน้า (~3 ชม.)
 - [ ] 9a. เริ่มรายงาน — เขียนที่มา + ภาพรวมระบบใน `docs/report.md` (~1 ชม.)
 
-**อา. 29 – จ. 30 — ต่อกับ API** (API เขียนครบแล้ว รอแก้ import)
+**อา. 29 – จ. 30 — ต่อกับ API** (API พร้อมแล้ว)
 
 - ข้อมูลตอนนี้ `torso_angle`, `box_ratio`, `snapshot` อาจเป็น `null`
 - `web/preview.py` อยู่คนละ server กับ API ของ Mark จึงดึง `/api/...` แบบในข้อ 4, 5 จากหน้า preview ยังไม่ได้ ต้องให้ Mark ตั้ง `template_folder` ก่อน แล้วเปิดผ่าน `python -m app.main` ระหว่างรอ ให้ดูรูปแบบ JSON จริงโดยรัน server ของ Mark แล้วเปิด `/api/events` ในเบราว์เซอร์
