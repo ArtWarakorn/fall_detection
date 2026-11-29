@@ -1,21 +1,103 @@
-body { font-family: sans-serif; margin: 20px; }
-
-nav a { margin-right: 15px; }
-
-table { border-collapse: collapse; }
-th, td { border: 1px solid #ccc; padding: 6px 10px; }
-
-.card {
-  display: inline-block;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 12px 18px;
-  margin: 5px;
+/* ---- สีที่ใช้ทั้งเว็บ แก้ที่นี่ที่เดียว ---- */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --red: #c0392b;
+  --orange: #9a5b00;
 }
 
-.badge { padding: 2px 8px; border-radius: 10px; color: white; }
-.badge.new { background: orange; }
-.badge.confirmed { background: red; }
-.badge.false_alarm { background: gray; }
-.alert-bar { background: red; color: white; padding: 12px; font-size: 20px; margin: 10px 0; }
-.alert-bar a { color: white; }
+/* ---- ทั้งหน้า ---- */
+* { box-sizing: border-box; }
+
+body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Noto Sans Thai", "Sukhumvit Set", sans-serif;
+  line-height: 1.6;
+}
+
+h1 { font-size: 26px; font-weight: 600; margin: 32px 0 16px; }
+h2 { font-size: 16px; font-weight: 600; color: var(--muted); margin: 32px 0 10px; }
+a { color: inherit; }
+
+img {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  background: var(--line);
+}
+
+/* ---- เมนู ---- */
+nav {
+  display: flex;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--text); }
+
+/* ---- การ์ดตัวเลข ---- */
+.card {
+  display: inline-block;
+  min-width: 150px;
+  margin: 0 8px 8px 0;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.card b { display: block; color: var(--text); font-size: 28px; font-weight: 600; }
+
+/* ---- ตาราง ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 15px;
+}
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+/* ---- ป้ายสถานะ ---- */
+.badge { padding: 2px 10px; border-radius: 12px; font-size: 13px; white-space: nowrap; }
+.badge.new { background: #fff3dc; color: var(--orange); }
+.badge.confirmed { background: #fde8e6; color: var(--red); }
+.badge.false_alarm { background: #eeeff1; color: var(--muted); }
+
+/* ---- ปุ่ม ---- */
+button {
+  margin-right: 8px;
+  padding: 8px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { border-color: var(--text); }
+
+/* ---- แถบแจ้งเตือน (ห้ามใส่ display เพราะจะทำให้ hidden ไม่ทำงาน) ---- */
+.alert-bar {
+  margin: 20px 0;
+  padding: 14px 18px;
+  background: var(--red);
+  border-radius: 10px;
+  color: white;
+  font-size: 17px;
+}
+
+/* ---- จอมือถือ ---- */
+@media (max-width: 600px) {
+  .card { width: 100%; margin-right: 0; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
