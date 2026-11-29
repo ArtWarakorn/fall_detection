@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>การล้มครั้งที่ {{ event_id }}</h1>
+
+<p>เวลา: <span id="time"></span></p>
+<p>คน (track_id): <span id="track"></span></p>
+<p>มุมลำตัว: <span id="angle"></span> องศา</p>
+<p>กว้าง÷สูง: <span id="ratio"></span></p>
+<p>สถานะ: <span id="status" class="badge"></span></p>
+
+<img id="snapshot" alt="ไม่มีรูป" width="480">
+
+<p>
+  <button onclick="setStatus('confirmed')">ล้มจริง</button>
+  <button onclick="setStatus('false_alarm')">แจ้งเตือนผิด</button>
+</p>
+
+<script>
+  const eventId = {{ event_id }};
+  async function setStatus(newStatus) {
+    await fetch("/api/events/" + eventId, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: newStatus })
+    });
+    loadEvent();  // โหลดข้อมูลใหม่ ป้ายจะเปลี่ยนตาม
+  }
+  async function loadEvent() {
+    const event = await getJSON("/api/events/" + eventId);
+
+    document.getElementById("time").textContent = formatTime(event.timestamp);
+    document.getElementById("track").textContent = event.track_id;
+    document.getElementById("angle").textContent = showValue(event.torso_angle);
+    document.getElementById("ratio").textContent = showValue(event.box_ratio);
+
+    const statusBox = document.getElementById("status");
+    statusBox.textContent = statusText(event.status);
+    statusBox.className = "badge " + event.status;
+
+    if (event.snapshot !== null) {
+      document.getElementById("snapshot").src = "/snapshots/" + event.snapshot;
+    }
+  }
+
+  loadEvent();
+</script>
+{% endblock %}

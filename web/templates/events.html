@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>ประวัติการล้ม</h1>
+
+<table>
+  <tr>
+    <th>ครั้งที่</th><th>เวลา</th><th>คน (track_id)</th>
+    <th>มุมลำตัว</th><th>กว้าง÷สูง</th><th>สถานะ</th><th></th>
+  </tr>
+  <tr>
+    <td>2</td><td>16/11/2026 14:03</td><td>3</td>
+    <td>78.5</td><td>1.42</td><td><span class="badge new">ใหม่</span></td>
+    <td><a href="/events/2">ดู</a></td>
+  </tr>
+  <tr>
+    <td>1</td><td>16/11/2026 13:40</td><td>1</td>
+    <td>-</td><td>-</td><td><span class="badge false_alarm">แจ้งเตือนผิด</span></td>
+    <td><a href="/events/1">ดู</a></td>
+  </tr>
+</table>
+{% endblock %}
