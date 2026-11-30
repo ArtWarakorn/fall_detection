@@ -24,7 +24,6 @@ def list_cameras():
         cams[int(dev.name[5:])] = (dev / "name").read_text().strip()
     return cams
 
-
 def try_open(index):
     """ลองเปิดกล้อง index ถ้าอ่านเฟรมได้คืน cap ไม่งั้นคืน None"""
     cap = cv2.VideoCapture(index, cv2.CAP_V4L2)

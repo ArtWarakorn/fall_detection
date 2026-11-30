@@ -101,7 +101,7 @@ def process_video(path):
     return found_fall
 
 
-# ทดสอบเดี่ยว ๆ: python -m app.pipeline  (กด Ctrl+C เพื่อหยุด)
+# ทดสอบ: python -m app.pipeline  (กด Ctrl+C เพื่อหยุด)
 if __name__ == "__main__":
     stop_event = threading.Event()
     try:
